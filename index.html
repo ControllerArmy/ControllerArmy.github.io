@@ -30,7 +30,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Fonts: the only external request. Offline, system fonts take over. -->
+  <!-- Fonts: Helmers (display) is self-hosted and preloaded so the hero
+       renders in it right away. Inter + Inter Tight come from Google Fonts,
+       the only external request; offline, system fonts take over. -->
+  <link rel="preload" href="assets/fonts/Helmers-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap">
@@ -218,7 +221,7 @@
               <li class="tl-item">
                 <p class="tl-date">Oct 2026</p>
                 <div>
-                  <h4 class="tl-title">Here There Be Monsters</h4>
+                  <h4 class="tl-title">Full Moon Uprising</h4>
                   <p class="tl-sub">Lead Programmer &amp; Game Director · Synty Spooky Jam</p>
                   <a class="tl-link" href="https://tedhelmersgmailcom.itch.io/here-there-be-monsters" target = "_blank">Itch.io Page <span aria-hidden="true">→</span></a>
                 </div>
@@ -331,6 +334,13 @@
             <a href="https://www.linkedin.com/in/erikhelmers" target="_blank" rel="noopener">
               <span class="cl-label">LinkedIn</span>
               <span class="cl-value">in/ErikHelmers<span class="visually-hidden"> (opens in a new tab)</span></span>
+              <svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.hollogrammic.com" target="_blank" rel="noopener">
+              <span class="cl-label">Games</span>
+              <span class="cl-value">Hollogrammic Studios<span class="visually-hidden"> (opens in a new tab)</span></span>
               <svg class="cl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
             </a>
           </li>

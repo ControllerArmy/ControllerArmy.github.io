@@ -21,6 +21,13 @@
      summary   Short version shown on the card.
      bullets   Full bullets in the detail view. Use [] to show the summary.
      link      The big button in the detail view, or null to hide it.
+               For more than one button, use a list in square brackets:
+                 link: [
+                   { label: "Play on itch.io", url: "https://..." },
+                   { label: "Wishlist on Steam", url: "https://..." },
+                 ],
+               The first gets the highlighted button; the rest are outlined.
+               Each { ... } needs a comma after it, like every line here.
                For an app, use downloads: { windows, mac, linux } instead
                of label + url. The button offers the installer for the
                visitor's system and lists the others under it. Leave a
@@ -62,8 +69,8 @@ const PROJECTS = [
     ],
   },
   {
-    slug: "here-there-be-monsters",
-    title: "Here There Be Monsters",
+    slug: "full-moon-uprising",
+    title: "Full Moon Uprising",
     role: "Lead Programmer & Game Director",
     dates: "October 2026",
     where: "Synty Spooky Jam",
@@ -75,9 +82,12 @@ const PROJECTS = [
         "Set up Steam multiplayer system to play with up to 2 other people",
         "Created Toon Outline Shader Material for Post Process volumes",
     ],
-    link: { label: "Play on itch.io", url: "https://tedhelmersgmailcom.itch.io/here-there-be-monsters" },
-    cover: "assets/projects/here-there-be-monsters/cover.jpg",
-    coverAlt: "Here There Be Monsters title",
+    link: [
+      { label: "Play on itch.io", url: "https://tedhelmersgmailcom.itch.io/here-there-be-monsters" },
+      { label: "Wishlist on Steam", url: "https://store.steampowered.com/app/5816910/" },
+    ],
+    cover: "assets/projects/full-moon-uprising/cover.jpg",
+    coverAlt: "Full Moon Uprising title",
     shots: [],
   },
   {
@@ -345,13 +355,23 @@ function downloadCtaHTML(downloads) {
     </div>`;
 }
 
-function projectCtaHTML(link) {
-  if (link?.downloads) return downloadCtaHTML(link.downloads);
-  if (!link?.url) return "";
+function linkButtonHTML(link, style) {
   return `
-    <a class="btn btn--accent btn--lg pd-cta" href="${escapeHTML(link.url)}" target="_blank" rel="noopener">
+    <a class="btn ${style} btn--lg" href="${escapeHTML(link.url)}" target="_blank" rel="noopener">
       ${escapeHTML(link.label)} ${ICONS.external}<span class="visually-hidden"> (opens in a new tab)</span>
     </a>`;
+}
+
+// `link` is one { label, url }, a list of them, or { downloads }.
+// In a list, the first link is the highlighted button and the rest are outlined.
+function projectCtaHTML(link) {
+  if (link?.downloads) return downloadCtaHTML(link.downloads);
+  const links = (Array.isArray(link) ? link : [link]).filter((item) => item?.url);
+  if (!links.length) return "";
+  return `
+    <div class="pd-cta pd-links">
+      ${links.map((item, i) => linkButtonHTML(item, i === 0 ? "btn--accent" : "btn--outline")).join("")}
+    </div>`;
 }
 
 function projectDetailHTML(project) {
